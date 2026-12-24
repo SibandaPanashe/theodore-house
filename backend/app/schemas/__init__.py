@@ -1,6 +1,8 @@
-from pydantic import BaseModel, EmailStr
 from datetime import date, datetime
 from typing import Optional
+
+from pydantic import BaseModel, EmailStr
+
 
 class RoomOut(BaseModel):
     id: int
@@ -18,9 +20,9 @@ class RoomOut(BaseModel):
 class EnquiryCreate(BaseModel):
     name: str
     email: EmailStr
-    phone: Optional[str] = None
+    phone: str | None = None
     message: str
-    room_id: Optional[int] = None
+    room_id: int | None = None
 
 class EnquiryOut(EnquiryCreate):
     id: int

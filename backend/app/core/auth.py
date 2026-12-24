@@ -1,9 +1,11 @@
 from fastapi import Depends, HTTPException, Request
-from jose import jwt, JWTError
+from jose import JWTError, jwt
 from sqlalchemy.orm import Session
+
 from app.core.config import settings
 from app.core.db import get_db
 from app.models import StaffUser
+
 
 def get_current_staff(request: Request, db: Session = Depends(get_db)) -> StaffUser:
     token = request.cookies.get("th_session")

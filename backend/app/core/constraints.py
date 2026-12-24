@@ -1,5 +1,7 @@
 from sqlalchemy import text
+
 from app.core.db import engine
+
 
 def ensure_overlap_constraint():
     with engine.begin() as conn:

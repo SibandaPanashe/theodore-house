@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Depends, BackgroundTasks
+from fastapi import APIRouter, BackgroundTasks, Depends
 from sqlalchemy.orm import Session
+
 from app.core.db import get_db
 from app.models import Enquiry
 from app.schemas import EnquiryCreate, EnquiryOut

@@ -1,6 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
+from datetime import UTC, datetime
+
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy.orm import Session
-from datetime import datetime, timezone
+
 from app.core.db import get_db
 from app.models import Booking, Payment
 from app.services.notifications import notify_booking_status
@@ -15,7 +17,7 @@ def start_payment(reference: str, token: str, db: Session = Depends(get_db)):
         raise HTTPException(404, "Booking not found")
     if b.status != "pending":
         raise HTTPException(409, "Booking is not pending")
-    if b.expires_at and b.expires_at < datetime.now(timezone.utc):
+    if b.expires_at and b.expires_at < datetime.now(UTC):
         raise HTTPException(409, "Booking hold expired")
 
     poll_url, msg = start_paynow_payment(b)

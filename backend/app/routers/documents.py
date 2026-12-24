@@ -1,10 +1,11 @@
+
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
-from pathlib import Path
-from app.core.db import get_db
+
 from app.core.auth import get_current_staff
-from app.models import Booking, StaffUser, ManualPayment
+from app.core.db import get_db
+from app.models import Booking, ManualPayment, StaffUser
 from app.services.documents import render_booking_pdf, render_receipt_pdf
 
 router = APIRouter(tags=["documents"])

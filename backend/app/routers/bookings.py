@@ -1,11 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
-from sqlalchemy.orm import Session
-from sqlalchemy.exc import IntegrityError
-from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
 import secrets
+from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
 from app.core.db import get_db
-from app.models import Room, Booking
+from app.models import Booking, Room
 from app.schemas import BookingCreate
 from app.services.notifications import notify_booking_created
 
@@ -26,7 +28,7 @@ def create_booking(payload: BookingCreate, background_tasks: BackgroundTasks, db
         raise HTTPException(422, "check_in cannot be in the past")
     nights = (payload.check_out - payload.check_in).days
     total_cents = nights * room.nightly_cents
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     expires_at = now + timedelta(minutes=30)
     reference = "TH-" + secrets.token_hex(4).upper()
     guest_token = secrets.token_urlsafe(32)

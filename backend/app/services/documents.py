@@ -1,10 +1,11 @@
 import hashlib
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-from weasyprint import HTML
 from sqlalchemy.orm import Session
-from app.models import Booking, Room, ManualPayment, Document
-from app.core.config import settings
+from weasyprint import HTML
+
+from app.models import Booking, Document, ManualPayment, Room
 
 TEMPLATE_DIR = Path(__file__).parent / "doc_templates"
 STORAGE_DIR = Path("storage/documents")

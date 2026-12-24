@@ -1,6 +1,7 @@
-from fastapi import Request, HTTPException
-from collections import defaultdict, deque
 import time
+from collections import defaultdict, deque
+
+from fastapi import HTTPException, Request
 
 _hits = defaultdict(lambda: deque())
 LIMIT = 20
@@ -8,7 +9,7 @@ WINDOW = 60  # seconds
 
 async def rate_limit_middleware(request: Request, call_next):
     path = request.url.path
-    if path.startswith("/api/v1/bookings") or path.startswith("/api/v1/enquiries") or path.startswith("/api/v1/admin/login"):
+    if path.startswith(("/api/v1/bookings", "/api/v1/enquiries", "/api/v1/admin/login")):
         ip = request.client.host if request.client else "unknown"
         key = f"{ip}:{path}"
         now = time.time()

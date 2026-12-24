@@ -1,10 +1,13 @@
-from datetime import datetime, date, timezone
-from sqlalchemy import String, Integer, Boolean, Date, DateTime, ForeignKey, Text
+from datetime import UTC, date, datetime, timezone
+
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.core.db import Base
 
+
 def utcnow():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 class Room(Base):
     __tablename__ = "rooms"

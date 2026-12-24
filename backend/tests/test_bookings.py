@@ -1,5 +1,7 @@
-from fastapi.testclient import TestClient
 from datetime import date, timedelta
+
+from fastapi.testclient import TestClient
+
 from app.main import app
 
 client = TestClient(app)

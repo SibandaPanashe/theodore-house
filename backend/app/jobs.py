@@ -1,11 +1,14 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from sqlalchemy import update
+
 from app.core.db import SessionLocal
 from app.models import Booking
 
+
 def expire_pending_bookings() -> int:
     """Mark pending bookings whose hold expired."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     db = SessionLocal()
     try:
         res = db.execute(

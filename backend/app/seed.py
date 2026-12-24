@@ -1,7 +1,8 @@
-from app.core.db import SessionLocal, engine, Base
 from app.core.constraints import ensure_overlap_constraint
-from app.models import Room, StaffUser
+from app.core.db import Base, SessionLocal, engine
 from app.core.security import hash_password
+from app.models import Room, StaffUser
+
 
 def seed():
     Base.metadata.create_all(bind=engine)

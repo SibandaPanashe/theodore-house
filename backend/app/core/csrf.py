@@ -1,5 +1,6 @@
 import secrets
-from fastapi import Request, HTTPException, Response
+
+from fastapi import HTTPException, Request, Response
 
 CSRF_COOKIE = "th_csrf"
 CSRF_HEADER = "x-csrf-token"

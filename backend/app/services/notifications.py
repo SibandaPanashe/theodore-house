@@ -2,6 +2,7 @@ import asyncio
 import logging
 import smtplib
 from email.message import EmailMessage
+
 from app.core.config import settings
 
 log = logging.getLogger("notifications")
