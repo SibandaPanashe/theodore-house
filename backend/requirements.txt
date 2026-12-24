@@ -11,5 +11,7 @@ paynow
 python-multipart
 email-validator
 aiosmtplib
+jinja2
+weasyprint
 pytest
 httpx
