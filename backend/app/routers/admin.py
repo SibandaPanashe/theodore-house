@@ -18,7 +18,9 @@ def login(payload: LoginIn, response: Response, db: Session = Depends(get_db)):
     if not user or not verify_password(payload.password, user.password_hash):
         raise HTTPException(401, "Invalid credentials")
     cookie = create_session_cookie(user.id)
-    response.set_cookie("th_session", cookie, httponly=True, samesite="lax", secure=False)
+    from app.core.config import settings as _s
+    _is_https = _s.FRONTEND_URL.startswith("https://")
+    response.set_cookie("th_session", cookie, httponly=True, samesite="none" if _is_https else "lax", secure=_is_https)
     from app.core.csrf import ensure_csrf_cookie
     ensure_csrf_cookie(response)
     from app.core.csrf import ensure_csrf_cookie

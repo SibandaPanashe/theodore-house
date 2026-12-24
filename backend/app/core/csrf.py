@@ -6,7 +6,9 @@ CSRF_HEADER = "x-csrf-token"
 
 def ensure_csrf_cookie(response: Response) -> str:
     token = secrets.token_urlsafe(24)
-    response.set_cookie(CSRF_COOKIE, token, httponly=False, samesite="lax")
+    from app.core.config import settings as _s2
+    _is_https2 = _s2.FRONTEND_URL.startswith("https://")
+    response.set_cookie(CSRF_COOKIE, token, httponly=False, samesite="none" if _is_https2 else "lax", secure=_is_https2)
     return token
 
 async def csrf_protect(request: Request, call_next):
