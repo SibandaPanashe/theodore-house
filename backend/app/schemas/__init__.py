@@ -1,10 +1,11 @@
 from datetime import date, datetime
-from typing import Optional
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 
 
 class RoomOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     slug: str
     name: str
@@ -14,8 +15,6 @@ class RoomOut(BaseModel):
     beds: int
     baths: str
 
-    class Config:
-        from_attributes = True
 
 class EnquiryCreate(BaseModel):
     name: str
@@ -24,12 +23,14 @@ class EnquiryCreate(BaseModel):
     message: str
     room_id: int | None = None
 
+
 class EnquiryOut(EnquiryCreate):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     created_at: datetime
     handled: bool
-    class Config:
-        from_attributes = True
+
 
 class BookingCreate(BaseModel):
     room: str
@@ -40,11 +41,12 @@ class BookingCreate(BaseModel):
     email: EmailStr
     phone: str
 
+
 class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     reference: str
     total_cents: int
     expires_at: datetime
     guest_token: str
     status: str
-    class Config:
-        from_attributes = True
