@@ -1,14 +1,27 @@
 import asyncio
+import logging
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.core.config import settings
-from app.core.db import engine, Base
 from app.core.constraints import ensure_overlap_constraint
-from app.core.rate_limit import rate_limit_middleware
 from app.core.csrf import csrf_protect
-from app.routers import rooms, enquiries, availability, bookings, payments, admin, documents
+from app.core.db import Base, engine
+from app.core.rate_limit import rate_limit_middleware
 from app.jobs import expire_pending_bookings
+
+log = logging.getLogger("expiry")
+from app.routers import (
+    admin,
+    availability,
+    bookings,
+    documents,
+    enquiries,
+    payments,
+    rooms,
+)
 
 Base.metadata.create_all(bind=engine)
 ensure_overlap_constraint()
@@ -17,8 +30,8 @@ async def expiry_loop():
     while True:
         try:
             expire_pending_bookings()
-        except Exception:
-            pass
+        except Exception as e:
+            log.warning("Expiry job failed: %s", e)
         await asyncio.sleep(60)
 
 @asynccontextmanager

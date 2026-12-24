@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# FastAPI/Pydantic patterns + intentional broad exceptions (e.g. email, background tasks)
+ignore = [
+  "E501",   # line too long
+  "B008",   # Depends() in default args
+  "E402",   # module-level import not at top
+  "F401",   # unused imports (FastAPI Depends etc.)
+  "BLE001", # blind except — intentional for email/background safety
+  "E722",   # bare except (same reason)
+  "UP015",  # open() mode redundant
+  "B904",   # raise from in except
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
