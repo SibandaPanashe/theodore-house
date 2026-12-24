@@ -75,9 +75,8 @@ export async function listAdminBookings() {
 export async function updateBookingStatus(reference: string, status: string) {
   const res = await fetch(`${API}/admin/bookings/${reference}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
     headers: { "Content-Type": "application/json", "X-CSRF-Token": getCsrf() },
+    credentials: "include",
     body: JSON.stringify({ status }),
   })
   if (!res.ok) throw new Error("Update failed")
