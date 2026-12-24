@@ -1,0 +1,15 @@
+export const IMG = {
+  hero: "/images/exterior/hero.jpg",
+  house: "/images/exterior/house.jpg",
+  garden: "/images/exterior/garden.jpg",
+  mainHouse: "/images/rooms/main-house.jpg",
+  mainHouse2: "/images/rooms/main-house-2.jpg",
+  cottage2: "/images/rooms/cottage-2bed.jpg",
+  cottage1: "/images/rooms/cottage-1bed.jpg",
+  lounge: "/images/rooms/lounge.jpg",
+  dining: "/images/rooms/dining.jpg",
+  bathShower: "/images/bathrooms/bath-shower.jpg",
+  bathVanity: "/images/bathrooms/bath-vanity.jpg",
+  bathToilet: "/images/bathrooms/bath-toilet.jpg",
+  tour: "/images/tour/panorama-main.jpg",
+}

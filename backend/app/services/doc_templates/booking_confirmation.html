@@ -1,0 +1,36 @@
+{% extends "base_doc.html" %}
+{% block content %}
+  <span class="status-badge">Confirmed</span>
+  <h2 class="doc-title">Booking Confirmation</h2>
+  <div class="doc-meta">Reference {{ booking_reference }} · Issued {{ issued_at[:10] }}</div>
+
+  <p class="salute">Hello {{ guest_name }},</p>
+  <p>Good news — your reservation at Theodore House is confirmed. We look forward to welcoming you.</p>
+
+  <div class="info-box">
+    <div class="row"><span class="label">Booking reference:</span> <span class="value">{{ booking_reference }}</span></div>
+    <div class="row"><span class="label">Room:</span> <span class="value">{{ room_name }}</span></div>
+    <div class="row"><span class="label">Arrival:</span> <span class="value">{{ arrival_date }} · {{ check_in_time }}</span></div>
+    <div class="row"><span class="label">Departure:</span> <span class="value">{{ departure_date }} · {{ check_out_time }}</span></div>
+    <div class="row"><span class="label">Nights:</span> <span class="value">{{ nights }}</span></div>
+    <div class="row"><span class="label">Guests:</span> <span class="value">{{ guest_count }}</span></div>
+    <div class="row"><span class="label">Total:</span> <span class="value">USD ${{ total_amount }}</span></div>
+    <div class="row"><span class="label">Paid:</span> <span class="value">USD ${{ amount_paid }}</span></div>
+    <div class="row"><span class="label">Balance:</span> <span class="value">USD ${{ balance_due }}</span></div>
+    <div class="row"><span class="label">Payment status:</span> <span class="value">{{ payment_status }}</span></div>
+  </div>
+
+  <div class="policy-box">
+    <h3>Payment</h3>
+    <p><strong>EcoCash:</strong> {{ ecocash_number }} (Theodore House). Bank details on request. After payment, WhatsApp proof to +263 773 103 055 with your booking reference.</p>
+    <h3>Cancellation policy</h3>
+    <p>{{ cancellation_policy }}</p>
+    <h3>House rules</h3>
+    <ul>
+      {% for rule in house_rules_list %}<li>{{ rule }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <p style="margin-top: 22px;">If you have any questions, reply to this email or message us on WhatsApp at {{ contact_phone }}.</p>
+  <p>Warm regards,<br /><strong>Theodore House</strong></p>
+{% endblock %}

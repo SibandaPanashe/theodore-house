@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+ name="cancellation_notice" pageWidth="595" pageHeight="842" columnWidth="525" leftMargin="35" rightMargin="35" topMargin="28" bottomMargin="32"
+ whenNoDataType="AllSectionsNoDetail" uuid="7b6e1a9a-2d6a-4e9b-8d2c-000000000001">
+    <parameter name="LOGO_PATH" class="java.lang.String"/>
+    <parameter name="PROPERTY_NAME" class="java.lang.String" isForPrompting="false"><defaultValueExpression><![CDATA["THEODORE HOUSE"]]></defaultValueExpression></parameter>
+    <parameter name="PROPERTY_TAGLINE" class="java.lang.String" isForPrompting="false"><defaultValueExpression><![CDATA["BED & BREAKFAST"]]></defaultValueExpression></parameter>
+    <parameter name="CONTACT_EMAIL" class="java.lang.String"/>
+    <parameter name="CONTACT_PHONE" class="java.lang.String"/>
+    <parameter name="PROPERTY_ADDRESS" class="java.lang.String"/>
+    <parameter name="PAYMENT_INSTRUCTIONS" class="java.lang.String"/>
+    <parameter name="CANCELLATION_POLICY" class="java.lang.String"/>
+    <parameter name="DIRECTIONS" class="java.lang.String"/>
+    <parameter name="PAYMENT_NOTE" class="java.lang.String"/>
+    <parameter name="FOLIO_NOTE" class="java.lang.String"/>
+    <parameter name="REPORT_SCOPE" class="java.lang.String"/>
+    <parameter name="OCCUPANCY_NOTE" class="java.lang.String"/>
+    <parameter name="REVENUE_NOTE" class="java.lang.String"/>
+    <parameter name="PRIVACY_NOTE" class="java.lang.String"/>
+    <parameter name="BLOCKED_SCOPE_NOTE" class="java.lang.String"/>
+    <field name="BOOKING_REFERENCE" class="java.lang.String"/>
+    <field name="GUEST_NAME" class="java.lang.String"/>
+    <field name="ROOM_NAME" class="java.lang.String"/>
+    <field name="ARRIVAL_DATE" class="java.lang.String"/>
+    <field name="DEPARTURE_DATE" class="java.lang.String"/>
+    <field name="CANCELLATION_DATE" class="java.lang.String"/>
+    <field name="CANCELLATION_REASON" class="java.lang.String"/>
+    <field name="AMOUNT_PAID" class="java.lang.String"/>
+    <field name="REFUND_AMOUNT" class="java.lang.String"/>
+    <field name="REFUND_METHOD" class="java.lang.String"/>
+    <field name="REFUND_STATUS" class="java.lang.String"/>
+    <title>
+        <band height="112">
+            <rectangle><reportElement x="0" y="0" width="525" height="5" backcolor="#D2AD4D" forecolor="#D2AD4D"/></rectangle>
+            <image scaleImage="RetainShape" hAlign="Left" vAlign="Middle" onErrorType="Blank">
+                <reportElement x="0" y="15" width="82" height="76"/>
+                <imageExpression><![CDATA[$P{LOGO_PATH}]]></imageExpression>
+            </image>
+            <staticText><reportElement x="100" y="20" width="425" height="32" forecolor="#0B2921"/><textElement textAlignment="Right"><font fontName="Times New Roman" size="21" isBold="true"/></textElement><text><![CDATA[BOOKING CANCELLATION NOTICE]]></text></staticText>
+            <staticText><reportElement x="100" y="55" width="425" height="20" forecolor="#A98731"/><textElement textAlignment="Right"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Your booking status has been updated]]></text></staticText>
+            <line><reportElement x="0" y="101" width="525" height="1" forecolor="#D2AD4D"/></line>
+        </band>
+    </title>
+    <detail>
+        <band height="424">
+                <staticText><reportElement x="0" y="0" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Booking reference]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="0" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{BOOKING_REFERENCE}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="25" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Guest]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="25" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{GUEST_NAME}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="50" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Room]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="50" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{ROOM_NAME}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="75" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Original arrival]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="75" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{ARRIVAL_DATE}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="100" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Original departure]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="100" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{DEPARTURE_DATE}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="125" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Cancelled on]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="125" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{CANCELLATION_DATE}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="150" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Reason]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="150" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{CANCELLATION_REASON}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="175" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Amount paid to date (USD)]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="175" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{AMOUNT_PAID}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="200" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Refund amount (USD)]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="200" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{REFUND_AMOUNT}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="225" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Refund method]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="225" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{REFUND_METHOD}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="250" width="170" height="20" forecolor="#59645D"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Refund status]]></text></staticText>
+                <textField isBlankWhenNull="true"><reportElement x="180" y="250" width="345" height="20" forecolor="#252923"/><textElement><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA[$F{REFUND_STATUS}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="289" width="525" height="18" forecolor="#A98731"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[CANCELLATION POLICY]]></text></staticText>
+                <textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="0" y="308" width="525" height="34" forecolor="#39433D"/><textElement><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$P{CANCELLATION_POLICY}]]></textFieldExpression></textField>
+                <staticText><reportElement x="0" y="329" width="525" height="18" forecolor="#A98731"/><textElement><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[FURTHER ASSISTANCE]]></text></staticText>
+                <textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="0" y="348" width="525" height="34" forecolor="#39433D"/><textElement><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$P{CANCELLATION_POLICY}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="28">
+            <line><reportElement x="0" y="0" width="525" height="1" forecolor="#D2AD4D"/></line>
+            <textField><reportElement x="0" y="7" width="340" height="15" forecolor="#59645D"/><textElement><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA["THEODORE HOUSE  |  " + ($P{CONTACT_EMAIL} == null ? "" : $P{CONTACT_EMAIL}) + "  |  " + ($P{CONTACT_PHONE} == null ? "" : $P{CONTACT_PHONE})]]></textFieldExpression></textField>
+            <textField><reportElement x="455" y="7" width="70" height="15" forecolor="#59645D"/><textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+</jasperReport>

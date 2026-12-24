@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+    color: #2b2b2b; background: #f4f1e8;
+  }
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto;
+    background: #ffffff; display: flex; flex-direction: column;
+  }
+  .brand-header {
+    background: #0F3D2E; color: #ffffff;
+    text-align: center; padding: 34px 24px 22px;
+  }
+  .brand-header h1 {
+    font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+    font-size: 28px; letter-spacing: 4px; margin: 0; font-weight: 600;
+  }
+  .brand-header .sub {
+    font-size: 11px; letter-spacing: 3px; color: #d8d2b5; margin-top: 6px;
+  }
+  .gold-rule { height: 3px; background: #C9A227; }
+  .content {
+    padding: 36px 42px 24px; flex: 1; font-size: 13px; line-height: 1.6;
+  }
+  .content h2.doc-title {
+    font-family: "Liberation Serif", Georgia, serif;
+    font-size: 22px; color: #0F3D2E; margin: 0 0 4px; font-weight: 600;
+  }
+  .doc-meta { font-size: 11px; color: #6b6b6b; margin-bottom: 22px; }
+  p { margin: 0 0 12px; }
+  .salute { margin-bottom: 14px; }
+  .info-box {
+    background: #f7f4ec; border-left: 4px solid #C9A227;
+    padding: 18px 20px; margin: 18px 0 22px; font-size: 13px; line-height: 1.9;
+  }
+  .info-box .row { display: flex; gap: 6px; margin: 0; }
+  .info-box .label { font-weight: 700; min-width: 130px; color: #1c1b1b; }
+  .info-box .value { color: #3a3a3a; }
+  .policy-box {
+    background: #f7f4ec; border: 1px solid #e6e0cf;
+    padding: 16px 18px; margin-top: 22px; font-size: 12px;
+  }
+  .policy-box h3 {
+    font-family: "Liberation Serif", Georgia, serif;
+    font-size: 15px; color: #0F3D2E; margin: 0 0 8px;
+  }
+  .policy-box p { margin: 0 0 8px; }
+  .policy-box p strong { color: #0F3D2E; }
+  .policy-box ul { padding-left: 18px; margin: 4px 0 0; }
+  .policy-box li { margin-bottom: 4px; }
+  .status-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: #0F3D2E; color: #ffffff; font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .status-badge.pending { background: #b98a1f; }
+  .status-badge.cancelled { background: #8a2c2c; }
+  .totals {
+    margin-top: 20px; border-top: 1px solid #dcd6c3; padding-top: 14px; font-size: 13px;
+  }
+  .totals .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .totals .row.total {
+    font-weight: 700; font-size: 15px; color: #0F3D2E;
+    border-top: 2px solid #C9A227; padding-top: 10px; margin-top: 10px;
+  }
+  .signature {
+    margin-top: 36px; display: flex; justify-content: space-between;
+    font-size: 12px; color: #555;
+  }
+  .signature .line { width: 200px; border-top: 1px solid #999; padding-top: 6px; }
+  .brand-footer {
+    background: #0F3D2E; color: #d8d2b5; font-size: 11px;
+    text-align: center; padding: 14px 24px; line-height: 1.7;
+  }
+  .brand-footer strong { color: #ffffff; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="brand-header">
+      <h1>THEODORE HOUSE</h1>
+      <div class="sub">BED &amp; BREAKFAST</div>
+    </div>
+    <div class="gold-rule"></div>
+
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+
+    <div class="brand-footer">
+      <strong>Theodore House</strong> · Marlborough, Harare, Zimbabwe<br />
+      {{ contact_phone|default("+263 773 103 055") }} · WhatsApp: {{ contact_whatsapp|default("wa.me/263773103055") }}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base_doc.html" %}
+{% block content %}
+  <span class="status-badge">Payment Receipt</span>
+  <h2 class="doc-title">Receipt</h2>
+  <div class="doc-meta">Receipt {{ receipt_number }} · Issued {{ issued_at[:10] }}</div>
+
+  <p class="salute">Received from {{ guest_name }},</p>
+
+  <div class="info-box">
+    <div class="row"><span class="label">Receipt number:</span> <span class="value">{{ receipt_number }}</span></div>
+    <div class="row"><span class="label">Booking reference:</span> <span class="value">{{ booking_reference }}</span></div>
+    <div class="row"><span class="label">Room:</span> <span class="value">{{ room_name }}</span></div>
+    <div class="row"><span class="label">Stay dates:</span> <span class="value">{{ arrival_date }} → {{ departure_date }} ({{ nights }} nights)</span></div>
+    <div class="row"><span class="label">Amount paid:</span> <span class="value">USD ${{ paid_amount }}</span></div>
+    <div class="row"><span class="label">Payment method:</span> <span class="value">{{ payment_method }}</span></div>
+    <div class="row"><span class="label">Payment reference:</span> <span class="value">{{ payment_reference }}</span></div>
+    <div class="row"><span class="label">Balance remaining:</span> <span class="value">USD ${{ balance_due }}</span></div>
+  </div>
+
+  <div class="totals">
+    <div class="row"><span>Booking total</span><span>USD ${{ total_amount }}</span></div>
+    <div class="row"><span>Amount paid</span><span>USD ${{ paid_amount }}</span></div>
+    <div class="row total"><span>Balance due</span><span>USD ${{ balance_due }}</span></div>
+  </div>
+
+  <div class="policy-box">
+    <h3>Payment method</h3>
+    <p><strong>EcoCash:</strong> {{ ecocash_number }} (Theodore House) — accepted for future bookings.</p>
+    <p>{{ payment_instructions }}</p>
+  </div>
+
+  <div class="signature">
+    <div class="line">Received by (Theodore House)</div>
+    <div class="line">Date</div>
+  </div>
+{% endblock %}

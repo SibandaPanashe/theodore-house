@@ -1,0 +1,28 @@
+{% extends "base_doc.html" %}
+{% block content %}
+  <span class="status-badge cancelled">Cancelled</span>
+  <h2 class="doc-title">Cancellation Notice</h2>
+  <div class="doc-meta">Reference {{ booking_reference }} · Issued {{ issued_at[:10] }}</div>
+
+  <p class="salute">Hello {{ guest_name }},</p>
+  <p>This confirms that your reservation at Theodore House has been cancelled.</p>
+
+  <div class="info-box">
+    <div class="row"><span class="label">Booking reference:</span> <span class="value">{{ booking_reference }}</span></div>
+    <div class="row"><span class="label">Room:</span> <span class="value">{{ room_name }}</span></div>
+    <div class="row"><span class="label">Original dates:</span> <span class="value">{{ arrival_date }} → {{ departure_date }} ({{ nights }} nights)</span></div>
+    <div class="row"><span class="label">Amount paid:</span> <span class="value">USD ${{ amount_paid }}</span></div>
+    <div class="row"><span class="label">Refund amount:</span> <span class="value">USD ${{ refund_amount|default("0.00") }}</span></div>
+    <div class="row"><span class="label">Refund method:</span> <span class="value">{{ refund_method|default("Same as original payment method") }}</span></div>
+  </div>
+
+  <div class="policy-box">
+    <h3>Cancellation policy</h3>
+    <p>{{ cancellation_policy }}</p>
+    <h3>Refund payment</h3>
+    <p>Refunds are processed back to the original payment method. For EcoCash refunds, contact us on {{ ecocash_number }}.</p>
+  </div>
+
+  <p style="margin-top: 22px;">If you have any questions, please contact us on {{ contact_phone }}.</p>
+  <p>Warm regards,<br /><strong>Theodore House</strong></p>
+{% endblock %}
